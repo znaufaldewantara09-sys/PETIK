@@ -103,9 +103,27 @@ class HarvestLogController extends Controller
 
         $userPlant->load(['plant.category', 'user']);
 
-        // QR Code menyimpan URL langsung menuju halaman detail monitoring tanaman
-        $qrSvg = QrCode::size(180)->generate(route('user-plants.show', $userPlant));
+        // QR Code menyimpan URL publik /pot/{id} menggunakan host/IP saat ini agar bisa langsung di-scan lewat kamera HP tanpa harus login
+        $qrUrl = route('pot.public', $userPlant);
+        $qrSvg = QrCode::size(180)->generate($qrUrl);
 
-        return view('user.plants.qr-label', compact('userPlant', 'qrSvg'));
+        return view('user.plants.qr-label', compact('userPlant', 'qrSvg', 'qrUrl'));
+    }
+
+    // Halaman publik (read-only) yang terbuka saat label QR Code pot di-scan lewat kamera HP
+    public function publicShow(UserPlant $userPlant): View
+    {
+        // Muat relasi tanaman, pemilik, serta riwayat rawat, tumbuh, dan panen terbaru (Eager Loading)
+        $userPlant->load([
+            'plant.category',
+            'user',
+            'careLogs' => fn ($q) => $q->latest('action_date')->take(5),
+            'growthLogs' => fn ($q) => $q->latest('log_date')->take(5),
+            'harvestLogs',
+        ]);
+
+        $daysPlanted = max(0, (int) $userPlant->planting_date->diffInDays(today()));
+
+        return view('public.pot-detail', compact('userPlant', 'daysPlanted'));
     }
 }

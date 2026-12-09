@@ -25,6 +25,9 @@
     @endif
 
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             background-color: #FAFAF8;
             color: #1E241E;
@@ -41,6 +44,9 @@
             outline-offset: 2px;
         }
         @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
             *, *::before, *::after {
                 transition-duration: 0.01ms !important;
                 animation-duration: 0.01ms !important;

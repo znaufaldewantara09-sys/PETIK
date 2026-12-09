@@ -60,13 +60,6 @@
             <p class="mt-1 text-xs text-red-700">{{ $message }}</p>
         @enderror
     </div>
-
-    <div>
-        <label for="price_per_unit" class="block text-xs font-semibold text-stone-700 mb-1.5">Harga / Satuan</label>
-        <input type="number" id="price_per_unit" name="price_per_unit" step="0.01" min="0"
-            value="{{ old('price_per_unit', $supply->price_per_unit ?? 0) }}"
-            class="w-full min-h-[42px] px-3.5 py-2 rounded-lg border border-stone-300 bg-white text-sm text-[#1E241E]">
-    </div>
 </div>
 
 <div>

@@ -54,7 +54,16 @@
         </dl>
 
         <p class="text-[11px] text-stone-500">
-            Pindai QR Code ini untuk membuka catatan perawatan dan pertumbuhan tanaman.
+            Pindai QR Code ini lewat kamera HP untuk melihat info pot dan riwayat perawatan.
+        </p>
+    </div>
+
+    {{-- Panduan agar link QR Code bisa langsung dibuka dari HP pada jaringan Wi-Fi yang sama --}}
+    <div class="rounded-xl border border-stone-200 bg-white p-4 text-xs text-stone-600 space-y-1 print:hidden">
+        <p class="font-semibold text-[#1E241E]">Link tujuan QR Code:</p>
+        <p class="break-all text-[#1F451A] font-mono">{{ $qrUrl }}</p>
+        <p class="pt-1 text-[11px] text-stone-500">
+            Tips scan lewat HP: jalankan server dengan <code class="px-1 py-0.5 bg-stone-100 rounded">php artisan serve --host=0.0.0.0 --port=8000</code>, lalu buka web di laptop menggunakan alamat IP Wi-Fi (bukan 127.0.0.1) sebelum mencetak atau men-scan QR.
         </p>
     </div>
 </div>

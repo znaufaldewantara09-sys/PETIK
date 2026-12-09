@@ -24,6 +24,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
 
+// Halaman publik hasil scan QR Code pot tanaman (bisa dibuka langsung dari kamera HP tanpa login)
+Route::get('/pot/{userPlant}', [HarvestLogController::class, 'publicShow'])->name('pot.public');
+
 // Halaman tamu (hanya bisa diakses jika belum login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -89,8 +92,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('supplies', PlantSupplyController::class)->except(['show']);
     Route::post('supplies/{supply}/restock', [PlantSupplyController::class, 'restock'])->name('supplies.restock');
 
-    // Pelaporan Rekapitulasi & Export Berkas (DataTables, Excel, PDF)
+    // Pelaporan Rekapitulasi & Export Excel (DataTables)
     Route::get('reports', [AdminReportController::class, 'index'])->name('reports.index');
     Route::get('reports/export-excel', [AdminReportController::class, 'exportExcel'])->name('reports.excel');
-    Route::get('reports/export-pdf', [AdminReportController::class, 'exportPdf'])->name('reports.pdf');
 });
